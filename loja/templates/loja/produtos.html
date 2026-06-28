@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ titulo_da_pagina }}</title> 
+</head>
+<body>
+
+    <h1>Bem-vindo à {{ nome_da_loja }}</h1>
+    <h2>{{ titulo_da_pagina }}</h2>
+
+    <h3>Nossos Produtos:</h3>
+    <ul>
+        {% for produto in produtos %}
+            <li>
+                <strong>{{ produto.nome }}</strong> - R$ {{ produto.preco }}
+                
+                {% if produto.preco < 50.00 %}
+                    <span style="color: green; font-weight: bold; margin-left: 10px;">
+                        [OFERTA DESTAQUE!]
+                    </span>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
